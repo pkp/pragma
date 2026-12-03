@@ -166,6 +166,8 @@
 					{foreach from=$authors item=author}
 					 <div>
 						 <strong>{$author->getFullName()|escape}</strong><br>
+						 {assign var=authorUserGroup value=$userGroupsById[$author->getData('userGroupId')]}
+						 {if $authorUserGroup->showTitle}{$authorUserGroup->getLocalizedData('name')|escape}<br>{/if}
 						 {assign var="renderedAffiliation" value=false}
 						 {foreach name="affiliations" from=$author->getAffiliations() item="affiliation"}
 							 {if $affiliation->getLocalizedName() || $affiliation->getRor()}

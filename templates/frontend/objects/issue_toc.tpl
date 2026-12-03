@@ -78,7 +78,7 @@
 			</p>
 		{/if}
 
-		{if $issue->getDatePublished()}
+		{if $includeIssuePublishDate && $issue->getDatePublished()}
 			<p class="metadata">{translate key="submissions.published"} {$issue->getDatePublished()|date_format:$dateFormatLong}</p>
 		{/if}
 		{if $issue->getLocalizedDescription()}
