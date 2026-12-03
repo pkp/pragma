@@ -165,6 +165,15 @@
 					{foreach from=$authors item=author}
 					 <div>
 						 <strong>{$author->getFullName()|escape}</strong><br>
+						 {if $author->getLocalizedContributorRoleNames()}
+							 {foreach $author->getLocalizedContributorRoleNames() as $contributorRoleName}
+								 {strip}
+								 {$contributorRoleName|escape}
+								 {if !$contributorRoleName@last}{translate key="common.commaListSeparator"}{/if}
+								 {/strip}
+							 {/foreach}
+							 <br>
+						 {/if}
 						 {assign var="renderedAffiliation" value=false}
 						 {foreach name="affiliations" from=$author->getAffiliations() item="affiliation"}
 							 {if $affiliation->getLocalizedName() || $affiliation->getRor()}

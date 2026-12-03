@@ -109,7 +109,7 @@
 				{foreach from=$recentIssues item=recentIssue}
 					<article class="col-xs-6 col-md-3 recent-issues__item">
 						<h4 class="recent-issues__issue-title">
-							<a href="{url page='issue' op='view' path=$recentIssue->getBestIssueId()}">{$recentIssue->getIssueIdentification()|strip_unsafe_html}</a>
+							<a href="{url page='issue' op='view' path=$recentIssue->getBestIssueId()}">{$recentIssue->getIssueIdentification()|escape}</a>
 						</h4>
 						<p class="metadata">{$recentIssue->getDatePublished()|date_format:$dateFormatLong}</p>
 					</article>
