@@ -29,9 +29,6 @@ msgstr "Biografía"
 msgid "plugins.themes.pragma.issue.fullIssueLink"
 msgstr "Ver o número completo"
 
-msgid "plugins.themes.pragma.adminMenu"
-msgstr "Menú de administración"
-
 msgid "plugins.themes.pragma.language.toggle"
 msgstr "Cambia o idioma. A lingua actual é:"
 

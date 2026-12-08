@@ -36,7 +36,7 @@
 	</div>
 
 	<header class="container-fluid main-header" id="pragma_content_header">
-		<nav class="main-header__admin main-header__admin{if $localeShow}_locale-enabled{else}_locale-disabled{/if}">
+		<nav class="main-header__admin main-header__admin{if $localeShow}_locale-enabled{else}_locale-disabled{/if}" aria-label="{translate key="common.navigation.user"}">
 
 			{* User navigation *}
 			{capture assign="userMenu"}
@@ -49,7 +49,6 @@
 			{/if}
 
 			{if !empty(trim($userMenu))}
-				<h2 class="visually-hidden">{translate key="plugins.themes.pragma.adminMenu"}</h2>
 				{$userMenu}
 			{/if}
 

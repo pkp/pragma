@@ -38,9 +38,6 @@ msgstr "Main menu"
 msgid "plugins.themes.pragma.language.toggle"
 msgstr "Change the language. The current language is:"
 
-msgid "plugins.themes.pragma.adminMenu"
-msgstr "Admin menu"
-
 msgid "plugins.themes.pragma.issue.fullIssueLink"
 msgstr "See the full issue"
 

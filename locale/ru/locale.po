@@ -31,9 +31,6 @@ msgstr "Биография"
 msgid "plugins.themes.pragma.issue.fullIssueLink"
 msgstr "Посмотреть полный выпуск"
 
-msgid "plugins.themes.pragma.adminMenu"
-msgstr "Меню администрирования"
-
 msgid "plugins.themes.pragma.language.toggle"
 msgstr "Изменить язык. Текущий язык:"
 

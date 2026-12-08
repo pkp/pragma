@@ -34,9 +34,6 @@ msgstr "Biografija"
 msgid "plugins.themes.pragma.issue.fullIssueLink"
 msgstr "Poglej celotno številko"
 
-msgid "plugins.themes.pragma.adminMenu"
-msgstr "Administratorski meni"
-
 msgid "plugins.themes.pragma.language.toggle"
 msgstr "Spremeni jezik. Trenutno izbrani jezik je:"
 

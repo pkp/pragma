@@ -30,9 +30,6 @@ msgstr "Biografia"
 msgid "plugins.themes.pragma.issue.fullIssueLink"
 msgstr "Veure el número complet"
 
-msgid "plugins.themes.pragma.adminMenu"
-msgstr "Menú d'administració"
-
 msgid "plugins.themes.pragma.language.toggle"
 msgstr "Canviar l'idioma. L'idioma actual és:"
 
