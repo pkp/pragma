@@ -44,9 +44,6 @@ msgstr "Hauptmenü"
 msgid "plugins.themes.pragma.language.toggle"
 msgstr "Sprache ändern. Aktuell ausgewählte Sprache ist:"
 
-msgid "plugins.themes.pragma.adminMenu"
-msgstr "Administrationsmenü"
-
 msgid "plugins.themes.pragma.issue.fullIssueLink"
 msgstr "Komplette Ausgabe sehen"
 

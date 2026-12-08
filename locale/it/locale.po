@@ -37,9 +37,6 @@ msgstr "Menu Principale"
 msgid "plugins.themes.pragma.language.toggle"
 msgstr "Cambia la lingua. La lingua corrente e':"
 
-msgid "plugins.themes.pragma.adminMenu"
-msgstr "Menu di amministrazione"
-
 msgid "plugins.themes.pragma.issue.fullIssueLink"
 msgstr "Vedi il fascicolo completo"
 

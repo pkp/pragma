@@ -38,9 +38,6 @@ msgstr "Биография"
 msgid "plugins.themes.pragma.issue.fullIssueLink"
 msgstr "Преглед на целия брой"
 
-msgid "plugins.themes.pragma.adminMenu"
-msgstr "Административно меню"
-
 msgid "plugins.themes.pragma.language.toggle"
 msgstr "Смяна на езика. Текущият език е:"
 

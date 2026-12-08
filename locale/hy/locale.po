@@ -31,9 +31,6 @@ msgstr "Կենսագրություն"
 msgid "plugins.themes.pragma.issue.fullIssueLink"
 msgstr "Տես ամբողջական թողարկումը"
 
-msgid "plugins.themes.pragma.adminMenu"
-msgstr "Ադմինի ընտրացանկ"
-
 msgid "plugins.themes.pragma.language.toggle"
 msgstr "Փոխեք լեզուն։ Ներկայիս լեզուն է:"
 

@@ -45,9 +45,6 @@ msgstr "القائمة الرئيسية"
 msgid "plugins.themes.pragma.language.toggle"
 msgstr "تغيير اللغة. اللغة الحالية هي:"
 
-msgid "plugins.themes.pragma.adminMenu"
-msgstr "قائمة المشرف"
-
 msgid "plugins.themes.pragma.issue.fullIssueLink"
 msgstr "معاينة العدد الكامل"
 
