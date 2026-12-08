@@ -88,10 +88,10 @@
 											{assign var="userGroupId" value=$userGroup->id}
 											<input type="checkbox"
 												   class="form-check-input"
-												   id="checkbox-reviewer-interests"
+												   id="checkbox-reviewer-interests-{$userGroupId}"
 												   name="reviewerGroup[{$userGroupId}]"
 												   value="1"{if in_array($userGroupId, $userGroupIds)} checked="checked"{/if}>
-											<label for="checkbox-reviewer-interests" class="form-check-label">
+											<label for="checkbox-reviewer-interests-{$userGroupId}" class="form-check-label">
 												{translate key=$checkboxLocaleKey userGroup=$userGroup->getLocalizedData('name')}
 											</label>
 										{/if}

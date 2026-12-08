@@ -85,13 +85,15 @@
 			<div class="issue-desc">
 				{assign var=stringLenght value=280}
 				{assign var=issueDescription value=$issue->getLocalizedDescription()|strip_unsafe_html}
-				{if $issueDescription|strlen <= $stringLenght || $requestedPage == 'issue'}
+				{* Plain text for the shortened description: keep a space between blocks, but don't add one around inline tags *}
+				{assign var=issueDescriptionText value=$issueDescription|regex_replace:'#</(p|div|li|h[1-6]|blockquote|td|th)>|<br\s*/?>#i':' '|strip_tags:false|unescape:"entity"|regex_replace:'/\s+/u':' '|trim}
+				{if $issueDescriptionText|count_characters:true <= $stringLenght || $requestedPage == 'issue'}
 					{$issueDescription}
 				{else}
-					{$issueDescription|substr:0:$stringLenght|mb_convert_encoding:'UTF-8'|replace:'?':''|trim}…
+					{$issueDescriptionText|truncate:$stringLenght:''|escape}…
 					<p>
 						<a class="btn btn-secondary"
-						   href="{url op="view" page="issue" path=$issue->getBestIssueId()}">{translate key="issue.fullIssue"}</a>
+						   href="{url router=PKP\core\PKPApplication::ROUTE_PAGE op="view" page="issue" path=$issue->getBestIssueId()}">{translate key="issue.fullIssue"}</a>
 					</p>
 				{/if}
 			</div>
