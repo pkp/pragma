@@ -45,9 +45,6 @@ msgstr "Menú principal"
 msgid "plugins.themes.pragma.language.toggle"
 msgstr "Cambiar el idioma. El idioma actual es:"
 
-msgid "plugins.themes.pragma.adminMenu"
-msgstr "Menú de administración"
-
 msgid "plugins.themes.pragma.issue.fullIssueLink"
 msgstr "Ver el número completo"
 

@@ -20,7 +20,7 @@
 				</h2>
 				{if $about}
 					<div>
-						{$about|strip_unsafe_html|nl2br}
+						{$about|strip_unsafe_html}
 					</div>
 				{/if}
 			</header>
@@ -47,12 +47,12 @@
 
 							<h3>
 								<a href="{$url|escape}" rel="bookmark">
-									{$journal->getLocalizedName()}
+									{$journal->getLocalizedName()|escape}
 								</a>
 							</h3>
 							{if $description}
 								<div>
-									{$description|nl2br}
+									{$description}
 								</div>
 							{/if}
 							<p>

@@ -30,9 +30,6 @@ msgstr "Биографија"
 msgid "plugins.themes.pragma.issue.fullIssueLink"
 msgstr "Видете го целосното издание"
 
-msgid "plugins.themes.pragma.adminMenu"
-msgstr "Административно мени"
-
 msgid "plugins.themes.pragma.language.toggle"
 msgstr "Сменете го јазикот. Тековниот јазик е :"
 
