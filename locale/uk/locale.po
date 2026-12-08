@@ -46,9 +46,6 @@ msgstr "Головне меню"
 msgid "plugins.themes.pragma.language.toggle"
 msgstr "Змінити мову. Поточна мова:"
 
-msgid "plugins.themes.pragma.adminMenu"
-msgstr "Адмінменю"
-
 msgid "plugins.themes.pragma.issue.fullIssueLink"
 msgstr "Переглянути весь випуск"
 

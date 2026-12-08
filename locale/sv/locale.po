@@ -29,9 +29,6 @@ msgstr "Biografi"
 msgid "plugins.themes.pragma.issue.fullIssueLink"
 msgstr "Se hela numret"
 
-msgid "plugins.themes.pragma.adminMenu"
-msgstr "Administrations meny"
-
 msgid "plugins.themes.pragma.language.toggle"
 msgstr "Ändra språket. Nuvarande språk är:"
 

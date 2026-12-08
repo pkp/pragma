@@ -1,6 +1,6 @@
 # Pragma
 
-An official theme for OJS 3.2+.
+An official theme for [OJS 3](https://pkp.sfu.ca/ojs/).
 
 
 | main                                                                                                                                      | 3.5.0                                                                                                                                                     | 3.4.0                                                                                                                                                     | 3.3.0                                                                                                                                                     |
@@ -23,7 +23,19 @@ This theme can be installed through the **Plugin Gallery** in Open Journal Syste
 
 Note that the main branch may contain code that will not be shipped to the stable release.
 
+# Version Compatibility
+Each OJS version has its own branch of the theme:
+
+| Branch | Theme version | OJS version |
+| --- | --- | --- |
+| `main` | — | Development version of OJS (not for production) |
+| `stable-3_5_0` | 1.1.3 | OJS 3.5.0 |
+| `stable-3_4_0` | 1.1.2 | OJS 3.4.0 |
+| `stable-3_3_0` | 1.1.1 | OJS 3.3.0 |
+
 # License
 This plugin is licensed under the GNU General Public License. See the file LICENSE for the complete terms of this license.
 
 The Alegreya and Spectral fonts are distributed under the terms of the [Open Font License](https://scripts.sil.org/cms/scripts/page.php?site_id=nrsi&id=OFL).
+
+The bundled [Bootstrap](https://getbootstrap.com/) and [Popper](https://popper.js.org/) libraries are distributed under the terms of the [MIT License](https://opensource.org/licenses/MIT).

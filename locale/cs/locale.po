@@ -30,9 +30,6 @@ msgstr "Bio (životopis)"
 msgid "plugins.themes.pragma.issue.fullIssueLink"
 msgstr "Zobrazit celé vydání"
 
-msgid "plugins.themes.pragma.adminMenu"
-msgstr "Administrátorské menu"
-
 msgid "plugins.themes.pragma.language.toggle"
 msgstr ""
 "Změna jazyka. Současný jazyk je – Change the language. The current language "

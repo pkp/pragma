@@ -40,9 +40,6 @@ msgstr "თანმხობა"
 msgid "plugins.themes.pragma.language.toggle"
 msgstr "ენის შეცვლა. ამჟამინდელი ენა:"
 
-msgid "plugins.themes.pragma.adminMenu"
-msgstr "ადმინისტრატორის მენიუ"
-
 msgid "plugins.themes.pragma.issue.fullIssueLink"
 msgstr "იხილეთ სრული ნომერი"
 

@@ -30,9 +30,6 @@ msgstr "Gambar muka hadapan"
 msgid "plugins.themes.pragma.issue.fullIssueLink"
 msgstr "Lihat terbitan penuh"
 
-msgid "plugins.themes.pragma.adminMenu"
-msgstr "Menu Pentadbir"
-
 msgid "plugins.themes.pragma.language.toggle"
 msgstr "Tukar bahasa. Bahasa semasa adalah:"
 

@@ -30,9 +30,6 @@ msgstr "Biografi"
 msgid "plugins.themes.pragma.issue.fullIssueLink"
 msgstr "Se hele nummeret"
 
-msgid "plugins.themes.pragma.adminMenu"
-msgstr "Admin-menu"
-
 msgid "plugins.themes.pragma.language.toggle"
 msgstr "Skift sprog. Det aktuelle sprog er:"
 
