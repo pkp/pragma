@@ -56,7 +56,7 @@ class PragmaThemePlugin extends ThemePlugin
         ]);
 
         $baseColour = $this->getOption('baseColour');
-        if (!preg_match('/^#[0-9a-fA-F]{1,6}$/', (string) $baseColour)) $baseColour = '#A8DCDD'; // pkp/pkp-lib#11974
+        if (!is_string($baseColour) || !preg_match('/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/', $baseColour)) $baseColour = '#A8DCDD'; // pkp/pkp-lib#11974
 
         $additionalLessVariables = [];
         if ($baseColour !== '#A8DCDD') {
@@ -117,7 +117,7 @@ class PragmaThemePlugin extends ThemePlugin
     /** @see ThemePlugin::saveOption */
     public function saveOption($name, $value, $contextId = null) {
         // Validate the base colour setting value.
-        if ($name == 'baseColour' && !preg_match('/^#[0-9a-fA-F]{1,6}$/', $value)) $value = null; // pkp/pkp-lib#11974
+        if ($name == 'baseColour' && (!is_string($value) || !preg_match('/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/', $value))) $value = null; // pkp/pkp-lib#11974
         parent::saveOption($name, $value, $contextId);
     }
 
@@ -132,7 +132,7 @@ class PragmaThemePlugin extends ThemePlugin
         $request = $this->getRequest();
         $journal = $request->getJournal();
         $baseColour = $this->getOption('baseColour');
-        if (!preg_match('/^#[0-9a-fA-F]{1,6}$/', (string) $baseColour)) $baseColour = '#A8DCDD'; // pkp/pkp-lib#11974
+        if (!is_string($baseColour) || !preg_match('/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/', $baseColour)) $baseColour = '#A8DCDD'; // pkp/pkp-lib#11974
 
         if (!defined('SESSION_DISABLE_INIT')) {
             // Check locales
@@ -152,10 +152,15 @@ class PragmaThemePlugin extends ThemePlugin
                 $templateMgr->assign('pragmaHomepageImage', $journal->getLocalizedData('homepageImage'));
             }
 
+            // The login modal can't display the captcha, which is only loaded on the login page
+            $isLoginCaptchaEnabled = (Config::getVar('captcha', 'recaptcha') && Config::getVar('captcha', 'captcha_on_login'))
+                || (Config::getVar('captcha', 'altcha') && Config::getVar('captcha', 'altcha_on_login'));
+
             $templateMgr->assign([
                 'languageToggleLocales' => $locales,
                 'loginUrl' => $loginUrl,
                 'baseColour' => $baseColour,
+                'isLoginCaptchaEnabled' => $isLoginCaptchaEnabled,
             ]);
         }
     }
