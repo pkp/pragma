@@ -16,7 +16,8 @@
 				<p>
 					<a href="{$parentUrl}" class="btn btn-secondary">
 						&larr;
-						{if $issue}
+						{* $issue is also set for an article's PDF, so check for the submission *}
+						{if !$submission}
 						{translate key="issue.return"}
 						{else}
 						{translate key="article.return"}
