@@ -42,9 +42,8 @@
 				{capture assign="submissionUrl"}{url page="dashboard" op="editorial" workflowSubmissionId=$article->getId()}{/capture}
 				{translate key="submission.viewingPreview" url=$submissionUrl}
 			</div>
-		{/if}
 		{* Notification that this is an old version *}
-		{if $currentPublication->getId() !== $publication->getId()}
+		{elseif $currentPublication->getId() !== $publication->getId()}
 		<div role="alert">
 			{capture assign="latestVersionUrl"}{url page="article" op="view" path=$article->getBestId()}{/capture}
 			{translate key="submission.outdatedVersion"
@@ -279,9 +278,8 @@
 								{/if}
 							</a>
 						{/if}
-					{else}
-						{$licenseTerms}
 					{/if}
+					{$licenseTerms}
 				</section>
 			{/if}
 
