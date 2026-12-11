@@ -25,7 +25,7 @@
 	<header class="row">
 		{if $homepageImage}
 		<figure style="background-color: {$baseColour};">
-			<img src="{$publicFilesDir}/{$homepageImage.uploadName|escape:'url'}"{if $homepageImage.altText} alt="{$homepageImage.altText|escape}"{/if}
+			<img src="{$publicFilesDir}/{$homepageImage.uploadName|escape:'url'}" alt="{$homepageImage.altText|default:''|escape}"
 					 class="img-fluid"
 					 style="mix-blend-mode: luminosity;"
 			/>
