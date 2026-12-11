@@ -9,6 +9,23 @@
 *
 */
 
+// Skip links: hidden until they have keyboard focus, then shown in the top-left corner
+.skip-links {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+
+	a:focus {
+		position: absolute;
+		top: 0.5rem;
+		left: 0.5rem;
+		z-index: 1100;
+		padding: 0.5em 1em;
+		background-color: #fff;
+		color: @contrast-colour;
+	}
+}
+
 .main-header {
 	display: flex;
   flex-direction: column;
