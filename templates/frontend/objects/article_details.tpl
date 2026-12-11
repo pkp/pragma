@@ -201,7 +201,7 @@
 						<img
 							class="img-fluid"
 							src="{$issue->getLocalizedCoverImageUrl()|escape}"
-							alt="{$issue->getLocalizedCoverImageAltText()|escape|default:''}"
+							alt="{$issue->getLocalizedCoverImageAltText()|default:$issue->getIssueIdentification()|escape}"
 						>
 					</a>
 				{/if}
