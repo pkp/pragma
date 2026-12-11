@@ -47,7 +47,6 @@
 					</a>
 				</li>
 			</ul>
-			</ul>
 		</div>
 	</div>
 </main>

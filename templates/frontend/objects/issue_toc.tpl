@@ -43,13 +43,18 @@
 			{/if}
 		{/capture}
 
-		{if $requestedPage === "issue" && $smarty.capture.issueMetadata|trim !== ""}
+		{* Use the issue's identification (e.g. only its year) when there's no volume, number or title to show *}
+		{assign var=issueHeading value=$smarty.capture.issueMetadata|trim}
+		{if $issueHeading === ""}
+			{assign var=issueHeading value=$issue->getIssueIdentification()|escape}
+		{/if}
+		{if $requestedPage === "issue" && $issueHeading !== ""}
 			<h1 class="issue__header">
-				{$smarty.capture.issueMetadata}
+				{$issueHeading}
 			</h1>
-		{elseif $smarty.capture.issueMetadata|trim !== ""}
+		{elseif $issueHeading !== ""}
 			<h2 class="issue__title">
-				{$smarty.capture.issueMetadata}
+				{$issueHeading}
 			</h2>
 		{/if}
 
