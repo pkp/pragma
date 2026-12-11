@@ -17,7 +17,7 @@
 
 {if $issueCover}
 	<a class="archived-issue__link" href="{url op="view" path=$issue->getBestIssueId()}">
-		<img src="{$issueCover|escape}" alt="{$issue->getLocalizedCoverImageAltText()|escape|default:''}" class="img-fluid">
+		<img src="{$issueCover|escape}" alt="{$issue->getLocalizedCoverImageAltText()|default:$issue->getIssueIdentification()|escape}" class="img-fluid">
 	</a>
 {/if}
 
