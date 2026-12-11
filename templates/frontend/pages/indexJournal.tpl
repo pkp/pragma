@@ -21,7 +21,7 @@
 {include file="frontend/components/header.tpl" pageTitleTranslated=$currentJournal->getLocalizedName()}
 
 <main class="container main__content" id="main">
-	{if $journalDescription or $announcements}
+	{if $homepageImage or $journalDescription or $announcements}
 	<header class="row">
 		{if $homepageImage}
 		<figure style="background-color: {$baseColour};">
@@ -38,7 +38,15 @@
 					<h2 class="metadata">{$displayPageHeaderTitle|escape}</h2>
 					<article>
 						<h3 class="journal-desc__title">{translate key="about.aboutContext"}</h3>
-						{$journalDescription|strip_unsafe_html|truncate:450}
+						{assign var=journalDescriptionLength value=450}
+						{* Plain text for the shortened summary: keep a space between blocks, but don't add one around inline tags *}
+						{assign var=journalDescriptionText value=$journalDescription|regex_replace:'#</(p|div|li|h[1-6]|blockquote|td|th)>|<br\s*/?>#i':' '|strip_tags:false|unescape:"entity"|regex_replace:'/\s+/u':' '|trim}
+						{if $journalDescriptionText|count_characters:true <= $journalDescriptionLength}
+							{$journalDescription|strip_unsafe_html}
+						{else}
+							{* Cut at $journalDescriptionLength characters, going back to a space only if there's one in the last 50 characters (e.g. not in Chinese or Japanese text) *}
+							<p>{$journalDescriptionText|String_substr:0:($journalDescriptionLength+1)|regex_replace:'/\s+\S{0,50}$/u':''|String_substr:0:$journalDescriptionLength|escape}…</p>
+						{/if}
 						<p>
 							{capture assign="aboutPageUrl"}{url router=PKP\core\PKPApplication::ROUTE_PAGE page="about"}{/capture}
 							<a href="{$aboutPageUrl}" class="btn btn-primary">{translate key="plugins.themes.pragma.more-info"}</a>
@@ -75,11 +83,11 @@
 						<div class="text-right">
 							<a href="#announcementsCarouselControls" class="btn" role="button" data-bs-slide="prev">
 								<span aria-hidden="true">←</span>
-								<span class="visually-hidden">{translate key="help.next"}</span>
+								<span class="visually-hidden">{translate key="help.previous"}</span>
 							</a>
 							<a href="#announcementsCarouselControls" class="btn" role="button" data-bs-slide="next">
 								<span aria-hidden="true">→</span>
-								<span class="visually-hidden">{translate key="help.previous"}</span>
+								<span class="visually-hidden">{translate key="help.next"}</span>
 							</a>
 						</div>
 					{/if}

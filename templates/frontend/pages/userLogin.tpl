@@ -19,6 +19,8 @@
 				</h1>
 			</header>
 
+			{call_hook name="Templates::User::Login::BeforeForm"}
+
 			{* A login message may be displayed if the user was redireceted to the
 			   login page from another request. Examples include if login is required
 			   before dowloading a file. *}
@@ -109,6 +111,8 @@
 					</div>
 				</fieldset>
 			</form>
+
+			{call_hook name="Templates::User::Login::AfterForm"}
 		</div>
 	</div><!-- .row -->
 </main>
