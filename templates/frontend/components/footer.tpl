@@ -12,7 +12,7 @@
  *       sidebars have been configured for the site.
  *}
 
-<footer class="main-footer">
+<footer class="main-footer" id="pragma_content_footer">
 	<div class="container">
 		{if $hasSidebar}
 			<div class="row" role="complementary">
