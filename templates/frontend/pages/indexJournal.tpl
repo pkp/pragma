@@ -53,7 +53,8 @@
 			<aside class="announcement__content_boxed">
 				<h2 class="metadata">{translate key="announcement.announcements"}</h2>
 				{* Carousel *}
-				<div id="announcementsCarouselControls" class="carousel slide" data-bs-ride="carousel" data-bs-interval="false">
+				{* Don't move on its own; the announcements change with the arrows *}
+				<div id="announcementsCarouselControls" class="carousel slide">
 					<div class="carousel-inner">
 						{foreach name=announcements from=$announcements item=announcement}
 							{if $smarty.foreach.announcements.iteration > $numAnnouncementsHomepage}
