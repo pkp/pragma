@@ -136,7 +136,7 @@
 							<li>
 								{$authorString->getFullName()|escape}
 								{if $authorString->getData('orcid')}
-                                    <a href="{$authorString->getData('orcid')|escape}">
+                                    <a href="{$authorString->getData('orcid')|escape}" aria-label="{translate key="common.editorialHistory.page.orcidLink" name=$authorString->getFullName()|escape}">
                                         {if $authorString->hasVerifiedOrcid()}
                                             {$orcidIcon}
                                         {else}
@@ -207,7 +207,7 @@
 						<img
 							class="img-fluid"
 							src="{$issue->getLocalizedCoverImageUrl()|escape}"
-							alt="{$issue->getLocalizedCoverImageAltText()|escape|default:''}"
+							alt="{$issue->getLocalizedCoverImageAltText()|default:$issue->getIssueIdentification()|escape}"
 						>
 					</a>
 				{/if}

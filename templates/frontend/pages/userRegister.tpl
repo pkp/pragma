@@ -20,6 +20,8 @@
 				</h1>
 			</header>
 
+			{call_hook name="Templates::User::Register::BeforeForm"}
+
 			<form class="cmp_form register" id="register" method="post" action="{url op="register"}">
 				{if $orcidEnabled}
 					{include file="form/orcidProfile.tpl"}
@@ -81,19 +83,21 @@
 								{capture assign="checkboxLocaleKey"}user.reviewerPrompt.optin{/capture}
 							{/if}
 							<div class="form-group">
-								<div id="reviewerOptinGroup" class="form-check optin">
+								{* One form-check per group, so the boxes aren't drawn on top of each other *}
+								<div id="reviewerOptinGroup" class="optin">
 									{foreach from=$reviewerUserGroups[$contextId] item=userGroup}
 										{if $userGroup->permitSelfRegistration}
-
 											{assign var="userGroupId" value=$userGroup->id}
-											<input type="checkbox"
-												   class="form-check-input"
-												   id="checkbox-reviewer-interests-{$userGroupId}"
-												   name="reviewerGroup[{$userGroupId}]"
-												   value="1"{if in_array($userGroupId, $userGroupIds)} checked="checked"{/if}>
-											<label for="checkbox-reviewer-interests-{$userGroupId}" class="form-check-label">
-												{translate key=$checkboxLocaleKey userGroup=$userGroup->getLocalizedData('name')}
-											</label>
+											<div class="form-check">
+												<input type="checkbox"
+													   class="form-check-input"
+													   id="checkbox-reviewer-interests-{$userGroupId}"
+													   name="reviewerGroup[{$userGroupId}]"
+													   value="1"{if in_array($userGroupId, $userGroupIds)} checked="checked"{/if}>
+												<label for="checkbox-reviewer-interests-{$userGroupId}" class="form-check-label">
+													{translate key=$checkboxLocaleKey userGroup=$userGroup->getLocalizedData('name')}
+												</label>
+											</div>
 										{/if}
 									{/foreach}
 								</div>
@@ -141,6 +145,8 @@
 					<a href="{url page="login" source=$rolesProfileUrl}" class="btn btn-secondary">{translate key="user.login"}</a>
 				</div>
 			</form>
+
+			{call_hook name="Templates::User::Register::AfterForm"}
 		</div>
 	</div><!-- row -->
 </main><!-- page container -->

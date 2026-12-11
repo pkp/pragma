@@ -12,7 +12,7 @@
  *       sidebars have been configured for the site.
  *}
 
-<footer class="main-footer">
+<footer class="main-footer" id="pragma_content_footer">
 	<div class="container">
 		{if $hasSidebar}
 			<div class="row" role="complementary">
@@ -41,9 +41,7 @@
 	<div class="modal-dialog" role="document">
 		<div class="modal-content">
 			<div class="modal-body">
-				<button type="button" class="close" data-bs-dismiss="modal" aria-label="{translate|escape key="common.close"}">
-					<span aria-hidden="true">&times;</span>
-				</button>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{translate|escape key="common.close"}"></button>
 				{include file="frontend/components/loginForm.tpl" formType = "loginModal"}
 			</div>
 		</div>

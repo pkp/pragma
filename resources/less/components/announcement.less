@@ -22,6 +22,35 @@
 	padding: 0.5em 1.5em;
 }
 
+// Keep the carousel as tall as its longest announcement, so the arrows below it
+// don't move when an announcement of a different length is shown: stack all
+// the announcements in one grid cell and hide the ones not showing
+.announcement__content_boxed .carousel-inner {
+	display: grid;
+}
+
+.announcement__content_boxed .carousel-item {
+	display: block;
+	grid-row: 1;
+	grid-column: 1;
+	float: none;
+	margin-right: 0;
+	visibility: hidden;
+}
+
+.announcement__content_boxed .carousel-item.active,
+.announcement__content_boxed .carousel-item-next,
+.announcement__content_boxed .carousel-item-prev {
+	visibility: visible;
+}
+
+// The incoming announcement is already laid out, so jump it to its starting
+// side instead of animating it there; only the slide into place is animated
+.announcement__content_boxed .carousel-item-next:not(.carousel-item-start),
+.announcement__content_boxed .carousel-item-prev:not(.carousel-item-end) {
+	transition: none;
+}
+
 .announcement__title_boxed {
 	margin: 0.15em 0;
 	font-size: 24px;

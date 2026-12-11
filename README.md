@@ -36,6 +36,6 @@ Each OJS version has its own branch of the theme:
 # License
 This plugin is licensed under the GNU General Public License. See the file LICENSE for the complete terms of this license.
 
-The Alegreya and Spectral fonts are distributed under the terms of the [Open Font License](https://scripts.sil.org/cms/scripts/page.php?site_id=nrsi&id=OFL).
+The Alegreya and Work Sans fonts are distributed under the terms of the [Open Font License](https://scripts.sil.org/cms/scripts/page.php?site_id=nrsi&id=OFL).
 
 The bundled [Bootstrap](https://getbootstrap.com/) and [Popper](https://popper.js.org/) libraries are distributed under the terms of the [MIT License](https://opensource.org/licenses/MIT).

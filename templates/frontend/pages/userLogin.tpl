@@ -19,6 +19,8 @@
 				</h1>
 			</header>
 
+			{call_hook name="Templates::User::Login::BeforeForm"}
+
 			{* A login message may be displayed if the user was redireceted to the
 			   login page from another request. Examples include if login is required
 			   before dowloading a file. *}
@@ -38,6 +40,7 @@
 				<input type="hidden" name="source" value="{$source|default:""|escape}"/>
 
 				<fieldset>
+					<legend class="visually-hidden">{translate key="user.login"}</legend>
 					<div class="form-group">
 						<label for="username">
 							{translate key="user.usernameOrEmail"}
@@ -109,6 +112,8 @@
 					</div>
 				</fieldset>
 			</form>
+
+			{call_hook name="Templates::User::Login::AfterForm"}
 		</div>
 	</div><!-- .row -->
 </main>
