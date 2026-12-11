@@ -33,4 +33,18 @@
 	hr {
 		border-top: 2px solid @tertiary-contrast-colour;
 	}
+
+	// Line up the tops of the sidebar blocks, whether or not they start with a
+	// visible heading
+	.row[role="complementary"] > * {
+		padding-top: 25px;
+
+		> h2:first-child {
+			margin-top: 0;
+		}
+
+		> h2.visually-hidden:first-child + * {
+			margin-top: 0;
+		}
+	}
 }
