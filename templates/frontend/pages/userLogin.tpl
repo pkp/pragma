@@ -40,6 +40,7 @@
 				<input type="hidden" name="source" value="{$source|default:""|escape}"/>
 
 				<fieldset>
+					<legend class="visually-hidden">{translate key="user.login"}</legend>
 					<div class="form-group">
 						<label for="username">
 							{translate key="user.usernameOrEmail"}
