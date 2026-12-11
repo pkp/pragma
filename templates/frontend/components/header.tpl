@@ -29,11 +29,12 @@
 <body class="page_{$requestedPage|escape|default:"index"} op_{$requestedOp|escape|default:"index"}{if $showingLogo} has_site_logo{/if}"
       dir="{$currentLocaleLangDir|escape|default:"ltr"}">
 
-	<div>
-		<a class="visually-hidden" href="#pragma_content_header">{translate key="navigation.skip.nav"}</a>
-		<a class="visually-hidden" href="#main">{translate key="navigation.skip.main"}</a>
-		<a class="visually-hidden" href="#pragma_content_footer">{translate key="navigation.skip.footer"}</a>
-	</div>
+	{* Skip links, shown when they have keyboard focus *}
+	<ul class="skip-links">
+		<li><a class="visually-hidden-focusable" href="#pragma_content_header">{translate key="navigation.skip.nav"}</a></li>
+		<li><a class="visually-hidden-focusable" href="#main">{translate key="navigation.skip.main"}</a></li>
+		<li><a class="visually-hidden-focusable" href="#pragma_content_footer">{translate key="navigation.skip.footer"}</a></li>
+	</ul>
 
 	<header class="container-fluid main-header" id="pragma_content_header">
 		<nav class="main-header__admin main-header__admin{if $localeShow}_locale-enabled{else}_locale-disabled{/if}" aria-label="{translate key="common.navigation.user"}">

@@ -41,34 +41,34 @@
 						<legend>
 							{translate key="user.register.otherContextRoles"}
 						</legend>
-						<div class="form-check">
-							{foreach from=$readerUserGroups[$contextId] item=userGroup}
-								{if $userGroup->permitSelfRegistration}
-									{assign var="userGroupId" value=$userGroup->id}
+						{foreach from=$readerUserGroups[$contextId] item=userGroup}
+							{if $userGroup->permitSelfRegistration}
+								{assign var="userGroupId" value=$userGroup->id}
+								<div class="form-check">
 									<input type="checkbox" class="form-check-input" id="readerGroup[{$userGroupId}]" name="readerGroup[{$userGroupId}]"{if in_array($userGroupId, $userGroupIds)} checked="checked"{/if}>
 									<label for="readerGroup[{$userGroupId}]" class="form-check-label">
 										{$userGroup->getLocalizedData('name')|escape}
 									</label>
-									{if in_array($userGroupId, $userGroupIds)}
-										{assign var=isSelected value=true}
-									{/if}
+								</div>
+								{if in_array($userGroupId, $userGroupIds)}
+									{assign var=isSelected value=true}
 								{/if}
-							{/foreach}
-						</div>
-						<div class="form-check">
-							{foreach from=$reviewerUserGroups[$contextId] item=userGroup}
-								{if $userGroup->permitSelfRegistration}
-									{assign var="userGroupId" value=$userGroup->id}
+							{/if}
+						{/foreach}
+						{foreach from=$reviewerUserGroups[$contextId] item=userGroup}
+							{if $userGroup->permitSelfRegistration}
+								{assign var="userGroupId" value=$userGroup->id}
+								<div class="form-check">
 									<input type="checkbox" class="form-check-input" id="reviewerGroup[{$userGroupId}]" name="reviewerGroup[{$userGroupId}]"{if in_array($userGroupId, $userGroupIds)} checked="checked"{/if}>
 									<label for="reviewerGroup[{$userGroupId}]" class="form-check-label">
 										{$userGroup->getLocalizedData('name')|escape}
 									</label>
-									{if in_array($userGroupId, $userGroupIds)}
-										{assign var=isSelected value=true}
-									{/if}
+								</div>
+								{if in_array($userGroupId, $userGroupIds)}
+									{assign var=isSelected value=true}
 								{/if}
-							{/foreach}
-						</div>
+							{/if}
+						{/foreach}
 					</fieldset>
 					{* Require the user to agree to the terms of the context's privacy policy *}
 					{if !$enableSiteWidePrivacyStatement && $context->getSetting('privacyStatement')}

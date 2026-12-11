@@ -43,13 +43,18 @@
 			{/if}
 		{/capture}
 
-		{if $requestedPage === "issue" && $smarty.capture.issueMetadata|trim !== ""}
+		{* Use the issue's identification (e.g. only its year) when there's no volume, number or title to show *}
+		{assign var=issueHeading value=$smarty.capture.issueMetadata|trim}
+		{if $issueHeading === ""}
+			{assign var=issueHeading value=$issue->getIssueIdentification()|escape}
+		{/if}
+		{if $requestedPage === "issue" && $issueHeading !== ""}
 			<h1 class="issue__header">
-				{$smarty.capture.issueMetadata}
+				{$issueHeading}
 			</h1>
-		{elseif $smarty.capture.issueMetadata|trim !== ""}
+		{elseif $issueHeading !== ""}
 			<h2 class="issue__title">
-				{$smarty.capture.issueMetadata}
+				{$issueHeading}
 			</h2>
 		{/if}
 
@@ -92,7 +97,7 @@
 				{else}
 					{* Cut at $stringLenght characters, going back to a space only if there's one in the last 50 characters (e.g. not in Chinese or Japanese text) *}
 					{assign var=issueDescriptionShort value=$issueDescriptionText|String_substr:0:($stringLenght+1)|regex_replace:'/\s+\S{0,50}$/u':''|String_substr:0:$stringLenght}
-					{$issueDescriptionShort|escape}…
+					<p>{$issueDescriptionShort|escape}…</p>
 					<p>
 						<a class="btn btn-secondary"
 						   href="{url router=PKP\core\PKPApplication::ROUTE_PAGE op="view" page="issue" path=$issue->getBestIssueId()}">{translate key="issue.fullIssue"}</a>

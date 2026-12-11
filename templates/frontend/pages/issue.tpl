@@ -19,8 +19,6 @@
 <main class="container main__content" id="main">
 	<section class="issue">
 
-		{call_hook name="Templates::Index::journal"}
-
 		{* Latest issue *}
 		{if $issue}
 			{include file="frontend/objects/issue_toc.tpl"}
