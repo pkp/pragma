@@ -29,6 +29,11 @@
 
 (function () {
 
+	// The login modal isn't used when login requires a captcha, so the link goes to the login page
+	if (!document.getElementById('loginModal')) {
+		return;
+	}
+
 	// Open login modal when nav menu links clicked
 	document.querySelectorAll('.nmi_type_user_login').forEach((userLogin) => {
 		userLogin.addEventListener('click', function (event) {
