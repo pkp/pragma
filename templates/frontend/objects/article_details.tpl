@@ -382,7 +382,7 @@
 						{if count($parsedCitations)}
 							<ol>
 								{foreach from=$parsedCitations item="parsedCitation"}
-									<li>{$parsedCitation->getCitationWithLinks()|strip_unsafe_html} {call_hook name="Templates::Article::Details::Reference" citation=$parsedCitation}</li>
+									<li>{$parsedCitation->getRawCitationWithLinks()|strip_unsafe_html} {call_hook name="Templates::Article::Details::Reference" citation=$parsedCitation}</li>
 								{/foreach}
 							</ol>
 						{else}
