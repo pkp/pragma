@@ -90,6 +90,9 @@ class PragmaThemePlugin extends ThemePlugin
         Hook::add('TemplateManager::display', $this->addSiteWideData(...));
         Hook::add('TemplateManager::display', $this->addIndexJournalData(...));
         Hook::add('TemplateManager::display', $this->checkCurrentPage(...));
+
+        // Give the Vue components on the article page the theme's button and form styles
+        Hook::add('TemplateManager::display', [$this, 'addVueComponentStyles']);
     }
 
     /**
@@ -279,8 +282,25 @@ class PragmaThemePlugin extends ThemePlugin
 
         return $emptyMarker;
     }
-}
 
-if (!PKP_STRICT_MODE) {
-    class_alias('\APP\plugins\themes\pragma\PragmaThemePlugin', '\PragmaThemePlugin');
+    /**
+     * Give the Vue components on the article page the theme's button and form styles
+     *
+     * @param string $hookName TemplateManager::display
+     * @param array $args [TemplateManager, string $template, ?string $output]
+     */
+    public function addVueComponentStyles(string $hookName, array $args): bool
+    {
+        if ($args[1] === 'frontend/pages/article.tpl') {
+            $args[0]->addVueComponentStyles([
+                'PkpCommentsNewSubmit' => ['root' => 'btn btn-primary'],
+                'PkpCommentsNewInput' => ['PkpTextarea' => ['element' => 'form-control', 'label' => 'visually-hidden']],
+                'PkpCommentsLogInto' => ['root' => 'btn btn-primary'],
+                'PkpCommentsShowMore' => ['root' => 'btn btn-secondary'],
+                'PkpCommentReportDialogReasonInput' => ['PkpTextarea' => ['element' => 'form-control']],
+                'PkpDialog' => ['PkpButton' => ['root' => 'btn btn-secondary']],
+            ]);
+        }
+        return Hook::CONTINUE;
+    }
 }
