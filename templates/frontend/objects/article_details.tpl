@@ -452,6 +452,15 @@
 					</section>
 				{/if}
 
+				{* Public comments *}
+				{if $enablePublicComments}
+					<hr>
+					<section id="public-comments" data-vue-root>
+						<h2>{translate key="manager.userComment.comments"}</h2>
+						<pkp-comments v-bind='{$userCommentsInitConfig|json_encode}'></pkp-comments>
+					</section>
+				{/if}
+
 				{call_hook name="Templates::Article::Main"}
 
 				{* Usage statistics chart*}
