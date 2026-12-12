@@ -280,7 +280,3 @@ class PragmaThemePlugin extends ThemePlugin
         return $emptyMarker;
     }
 }
-
-if (!PKP_STRICT_MODE) {
-    class_alias('\APP\plugins\themes\pragma\PragmaThemePlugin', '\PragmaThemePlugin');
-}
