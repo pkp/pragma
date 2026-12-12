@@ -145,11 +145,15 @@ class PragmaThemePlugin extends ThemePlugin {
 				$templateMgr->assign('pragmaHomepageImage', $journal->getLocalizedSetting('homepageImage'));
 			}
 
+			// The login modal can't display the captcha, which is only loaded on the login page
+			$isLoginCaptchaEnabled = Config::getVar('captcha', 'recaptcha') && Config::getVar('captcha', 'captcha_on_login');
+
 			$templateMgr->assign(array(
 				'languageToggleLocales' => $locales,
 				'loginUrl' => $loginUrl,
 				'orcidImageUrl' => $orcidImageUrl,
 				'baseColour' => $baseColour,
+				'isLoginCaptchaEnabled' => $isLoginCaptchaEnabled,
 			));
 		}
 	}
