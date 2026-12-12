@@ -254,6 +254,14 @@
 				</section>
 			{/if}
 
+			{* Article number *}
+			{if $publication->getData('articleNumber')}
+				<section>
+					<h2>{translate key="submission.articleNumber"}</h2>
+					<p>{$publication->getData('articleNumber')|escape}</p>
+				</section>
+			{/if}
+
 			{* Data Availability Statement *}
 			{assign 'dataAvailability' $publication->getLocalizedData('dataAvailability')}
 			{if $dataAvailability}
