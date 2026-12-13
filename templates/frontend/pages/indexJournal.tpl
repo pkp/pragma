@@ -56,7 +56,7 @@
 			</div>
 		{/if}
 
-		{if $numAnnouncementsHomepage && $announcements|@count}
+		{if $numAnnouncementsHomepage && $announcements && $announcements|@count}
 		<div class="col-sm-6">
 			<aside class="announcement__content_boxed">
 				<h2 class="metadata">{translate key="announcement.announcements"}</h2>

@@ -3,7 +3,7 @@
 		<h2>{translate key="submission.howToCite"}</h2>
 		<p></p>
 		<div id="citationOutput" role="region" aria-live="polite" style="margin-bottom: 1.25rem;">
-            {$citation}
+            {$citation|strip_unsafe_html}
 		</div>
 		<div class="dropdown">
 			<button class="btn btn-primary dropdown-toggle" type="button" id="cslCitationFormatsButton" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" data-csl-dropdown="true">
