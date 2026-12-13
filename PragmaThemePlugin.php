@@ -17,6 +17,7 @@ namespace APP\plugins\themes\pragma;
 
 use APP\facades\Repo;
 use APP\issue\Collector;
+use APP\journal\enums\JournalContentOption;
 use APP\services\NavigationMenuService;
 use PKP\config\Config;
 use PKP\navigationMenu\NavigationMenuItem;
@@ -32,6 +33,13 @@ class PragmaThemePlugin extends ThemePlugin
         $this->addOption('baseColour', 'FieldColor', [
             'label' => __('plugins.themes.default.option.colour.label'),
             'default' => '#A8DCDD',
+        ]);
+
+        $this->addOption('journalContentOrganization', 'FieldOptions', [
+            'label' => __('manager.setup.journalContentOrganization'),
+            'description' => __('manager.setup.journalContentOrganization.description'),
+            'options' => JournalContentOption::getOptions(),
+            'default' => JournalContentOption::default(),
         ]);
 
         // Add usage stats display options

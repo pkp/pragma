@@ -98,6 +98,16 @@
 		{/if}
 	</header>
 	{/if}
+	{if $categories && $categories->count()}
+		{include file="frontend/components/categoryHeader.tpl" categories=$categories}
+	{/if}
+
+	{* Latest published articles *}
+	{if $publishedPublications && $publishedPublications->count()}
+		<hr/>
+		{include file="frontend/objects/latest_article.tpl" articles=$publishedPublications heading="h3"}
+	{/if}
+
 	<section class="issue">
 
 		{call_hook name="Templates::Index::journal"}
