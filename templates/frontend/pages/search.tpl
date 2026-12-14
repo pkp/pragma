@@ -8,7 +8,6 @@
  * @brief Display the page to search and view search results.
  *
  * @uses $query Value of the primary search query
- * @uses $authors Value of the authors search filter
  * @uses $dateFrom Value of the date from search filter (published after).
  *  Value is a single string: YYYY-MM-DD HH:MM:SS
  * @uses $dateTo Value of the date to search filter (published before).
@@ -23,8 +22,6 @@
 		<h1 class="main__title">
 			{if $query}
 				{translate key="plugins.themes.pragma.search.resultsFor" query=$query|escape}
-			{elseif $authors}
-				{translate key="plugins.themes.pragma.search.resultsFor" query=$authors|escape}
 			{else}
 				{translate key="common.search"}
 			{/if}
@@ -34,7 +31,7 @@
 	<div class="row justify-content-lg-center">
 		<aside class="col-md-4">
 			<h2 class="visually-hidden">{translate key="search.advancedFilters"}</h2>
-			{capture name="searchFormUrl"}{url op="search" escape=false}{/capture}
+			{capture name="searchFormUrl"}{url op="search" path=\APP\core\Application::get()->getRequest()->getRequestedArgs() escape=false}{/capture}
 			{assign var=formUrlParameters value=[]}{* Prevent Smarty warning *}
 			{$smarty.capture.searchFormUrl|parse_url:$smarty.const.PHP_URL_QUERY|default:""|parse_str:$formUrlParameters}
 			<form class="cmp_form" method="get" action="{$smarty.capture.searchFormUrl|strtok:"?"|escape}">
@@ -47,12 +44,6 @@
 						{translate key="common.searchQuery"}
 					</label>
 					<input type="search" class="form-control" id="query" name="query" value="{$query|escape}" placeholder="{translate key='common.keywords'}">
-				</div>
-				<div class="form-group">
-					<label for="authors">
-						{translate key="search.author"}
-					</label>
-					<input type="text" class="form-control" id="authors" name="authors" value="{$authors|escape}" placeholder="{translate key='common.name'}">
 				</div>
 				{if $searchableContexts}
 					<div class="form-group">
@@ -96,7 +87,8 @@
 			{call_hook name="Templates::Search::SearchResults::PreResults"}
 
 			{* No results found *}
-			{if $results->wasEmpty()}
+			{assign var="count" value=$results->count()}
+			{if $count == 0}
 				{if $error}
 					<div role="alert">{$error|escape}</div>
 				{else}
@@ -105,12 +97,12 @@
 
 			{* Results pagination *}
 			{else}
-				{iterate from=results item=result}
-					{include file="frontend/objects/article_summary.tpl" article=$result.publishedSubmission journal=$result.journal showDatePublished=true hideGalleys=true}
-				{/iterate}
+				{foreach from=$results item=result}
+					{include file="frontend/objects/article_summary.tpl" article=$result.submission journal=$result.context showDatePublished=true hideGalleys=true}
+				{/foreach}
 				<div>
 					{page_info iterator=$results}
-					{page_links anchor="results" iterator=$results name="search" query=$query searchJournal=$searchJournal authors=$authors title=$title abstract=$abstract galleyFullText=$galleyFullText discipline=$discipline subject=$subject type=$type coverage=$coverage indexTerms=$indexTerms dateFromMonth=$dateFromMonth dateFromDay=$dateFromDay dateFromYear=$dateFromYear dateToMonth=$dateToMonth dateToDay=$dateToDay dateToYear=$dateToYear orderBy=$orderBy orderDir=$orderDir}
+					{page_links anchor="results" iterator=$results name="search" query=$query searchContext=$searchContext dateFromMonth=$dateFromMonth dateFromDay=$dateFromDay dateFromYear=$dateFromYear dateToMonth=$dateToMonth dateToDay=$dateToDay dateToYear=$dateToYear orderBy=$orderBy orderDir=$orderDir}
 				</div>
 			{/if}
 		</div>

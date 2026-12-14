@@ -56,7 +56,7 @@
 			</div>
 		{/if}
 
-		{if $numAnnouncementsHomepage && $announcements|@count}
+		{if $numAnnouncementsHomepage && $announcements && $announcements|@count}
 		<div class="col-sm-6">
 			<aside class="announcement__content_boxed">
 				<h2 class="metadata">{translate key="announcement.announcements"}</h2>
@@ -98,6 +98,16 @@
 		{/if}
 	</header>
 	{/if}
+	{if $categories && $categories->count()}
+		{include file="frontend/components/categoryHeader.tpl" categories=$categories}
+	{/if}
+
+	{* Latest published articles *}
+	{if $publishedPublications && $publishedPublications->count()}
+		<hr/>
+		{include file="frontend/objects/latest_article.tpl" articles=$publishedPublications heading="h3"}
+	{/if}
+
 	<section class="issue">
 
 		{call_hook name="Templates::Index::journal"}

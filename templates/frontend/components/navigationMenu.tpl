@@ -19,6 +19,8 @@
 			{if !$navigationMenuItemAssignment->navigationMenuItem->getIsDisplayed()}
 				{continue}
 			{/if}
+			{assign var=navigationMenuItemUrl value=$navigationMenuItemAssignment->navigationMenuItem->getUrl()}
+			{assign var=navigationMenuItemPath value=$navigationMenuItemUrl|regex_replace:"/[\?#].*$/":""}
 
 			{* Check if menu item has submenu *}
 			{if $navigationMenuItemAssignment->navigationMenuItem->getIsChildVisible()}
@@ -28,15 +30,17 @@
 			{/if}
 			<li class="{$navigationMenuItemAssignment->navigationMenuItem->getType()|lower} main-menu__nav-item{if $hasSubmenu} dropdown{/if} {pragma_item_active item=$navigationMenuItemAssignment->navigationMenuItem}">
 				<a class="main-menu__nav-link"
-				   href="{$navigationMenuItemAssignment->navigationMenuItem->getUrl()}" {if $hasSubmenu} role="button" id="{$id|escape}-dropdown-{$navigationMenuItemAssignment->navigationMenuItem->getId()|escape}" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"{/if}>
+				   href="{$navigationMenuItemUrl}"{if $navigationMenuItemPath == $navigationMenuCurrentUrl} aria-current="page"{/if} {if $hasSubmenu} role="button" id="{$id|escape}-dropdown-{$navigationMenuItemAssignment->navigationMenuItem->getId()|escape}" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"{/if}>
 					<span{if $hasSubmenu} class="dropdown-toggle"{/if}>{$navigationMenuItemAssignment->navigationMenuItem->getLocalizedTitle()}</span>
 				</a>
 				{if $hasSubmenu}
 					<ul class="dropdown-menu{if $id==="navigationUser"} dropdown-menu-right{/if}">
 						{foreach key=childField item=childNavigationMenuItemAssignment from=$navigationMenuItemAssignment->children}
 							{if $childNavigationMenuItemAssignment->navigationMenuItem->getIsDisplayed()}
+								{assign var=childNavigationMenuItemUrl value=$childNavigationMenuItemAssignment->navigationMenuItem->getUrl()}
+								{assign var=childNavigationMenuItemPath value=$childNavigationMenuItemUrl|regex_replace:"/[\?#].*$/":""}
 								<li class="{$liClass|escape} dropdown-item">
-									<a href="{$childNavigationMenuItemAssignment->navigationMenuItem->getUrl()}">
+									<a href="{$childNavigationMenuItemUrl}"{if $childNavigationMenuItemPath == $navigationMenuCurrentUrl} aria-current="page"{/if}>
 										{$childNavigationMenuItemAssignment->navigationMenuItem->getLocalizedTitle()}
 									</a>
 								</li>

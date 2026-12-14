@@ -156,6 +156,14 @@ label {
   color: @contrast-colour;
 }
 
+// Keep the theme's colours on a disabled button, which Bootstrap would make blue
+.btn-primary:disabled,
+.btn-primary.disabled {
+  background-color: @contrast-colour;
+  border-color: @contrast-colour;
+  color: @primary-colour;
+}
+
 .btn-secondary {
   background-color: transparent;
   border: 1px solid @contrast-colour;

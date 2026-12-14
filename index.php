@@ -12,6 +12,4 @@
  *
  */
 
-require_once('PragmaThemePlugin.php');
-
-return new PragmaThemePlugin();
+return new \APP\plugins\themes\pragma\PragmaThemePlugin();
