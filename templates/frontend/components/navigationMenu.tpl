@@ -30,8 +30,8 @@
 			{/if}
 			<li class="{$navigationMenuItemAssignment->navigationMenuItem->getType()|lower} main-menu__nav-item{if $hasSubmenu} dropdown{/if} {pragma_item_active item=$navigationMenuItemAssignment->navigationMenuItem}">
 				<a class="main-menu__nav-link"
-				   href="{$navigationMenuItemUrl}"{if $navigationMenuItemPath == $navigationMenuCurrentUrl} aria-current="page"{/if} {if $hasSubmenu} role="button" id="{$id|escape}-dropdown-{$navigationMenuItemAssignment->navigationMenuItem->getId()|escape}" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"{/if}>
-					<span{if $hasSubmenu} class="dropdown-toggle"{/if}>{$navigationMenuItemAssignment->navigationMenuItem->getLocalizedTitle()}</span>
+				   href="{$navigationMenuItemUrl|escape}"{if $navigationMenuItemPath == $navigationMenuCurrentUrl} aria-current="page"{/if} {if $hasSubmenu} role="button" id="{$id|escape}-dropdown-{$navigationMenuItemAssignment->navigationMenuItem->getId()|escape}" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"{/if}>
+					<span{if $hasSubmenu} class="dropdown-toggle"{/if}>{$navigationMenuItemAssignment->navigationMenuItem->getLocalizedTitle()|escape}</span>
 				</a>
 				{if $hasSubmenu}
 					<ul class="dropdown-menu{if $id==="navigationUser"} dropdown-menu-right{/if}">
@@ -40,8 +40,8 @@
 								{assign var=childNavigationMenuItemUrl value=$childNavigationMenuItemAssignment->navigationMenuItem->getUrl()}
 								{assign var=childNavigationMenuItemPath value=$childNavigationMenuItemUrl|regex_replace:"/[\?#].*$/":""}
 								<li class="{$liClass|escape} dropdown-item">
-									<a href="{$childNavigationMenuItemUrl}"{if $childNavigationMenuItemPath == $navigationMenuCurrentUrl} aria-current="page"{/if}>
-										{$childNavigationMenuItemAssignment->navigationMenuItem->getLocalizedTitle()}
+									<a href="{$childNavigationMenuItemUrl|escape}"{if $childNavigationMenuItemPath == $navigationMenuCurrentUrl} aria-current="page"{/if}>
+										{$childNavigationMenuItemAssignment->navigationMenuItem->getLocalizedTitle()|escape}
 									</a>
 								</li>
 							{/if}
