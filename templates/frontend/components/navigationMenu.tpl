@@ -28,16 +28,16 @@
 			{/if}
 			<li class="{$navigationMenuItemAssignment->navigationMenuItem->getType()|lower} main-menu__nav-item{if $hasSubmenu} dropdown{/if} {pragma_item_active item=$navigationMenuItemAssignment->navigationMenuItem}">
 				<a class="main-menu__nav-link"
-				   href="{$navigationMenuItemAssignment->navigationMenuItem->getUrl()}" {if $hasSubmenu} role="button" id="{$id|escape}-dropdown-{$navigationMenuItemAssignment->navigationMenuItem->getId()|escape}" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"{/if}>
-					<span{if $hasSubmenu} class="dropdown-toggle"{/if}>{$navigationMenuItemAssignment->navigationMenuItem->getLocalizedTitle()}</span>
+				   href="{$navigationMenuItemAssignment->navigationMenuItem->getUrl()|escape}" {if $hasSubmenu} role="button" id="{$id|escape}-dropdown-{$navigationMenuItemAssignment->navigationMenuItem->getId()|escape}" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"{/if}>
+					<span{if $hasSubmenu} class="dropdown-toggle"{/if}>{$navigationMenuItemAssignment->navigationMenuItem->getLocalizedTitle()|escape}</span>
 				</a>
 				{if $hasSubmenu}
 					<ul class="dropdown-menu{if $id==="navigationUser"} dropdown-menu-right{/if}">
 						{foreach key=childField item=childNavigationMenuItemAssignment from=$navigationMenuItemAssignment->children}
 							{if $childNavigationMenuItemAssignment->navigationMenuItem->getIsDisplayed()}
 								<li class="{$liClass|escape} dropdown-item">
-									<a href="{$childNavigationMenuItemAssignment->navigationMenuItem->getUrl()}">
-										{$childNavigationMenuItemAssignment->navigationMenuItem->getLocalizedTitle()}
+									<a href="{$childNavigationMenuItemAssignment->navigationMenuItem->getUrl()|escape}">
+										{$childNavigationMenuItemAssignment->navigationMenuItem->getLocalizedTitle()|escape}
 									</a>
 								</li>
 							{/if}
