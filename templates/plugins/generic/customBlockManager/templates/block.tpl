@@ -9,6 +9,6 @@
  *
  *}
 <div class="col-md-3" id="{$customBlockId|escape}">
-	<h2{if !$showName} class="visually-hidden"{/if}>{$customBlockTitle}</h2>
+	<h2{if !$showName} class="visually-hidden"{/if}>{$customBlockTitle|escape}</h2>
 	{$customBlockContent}
 </div>
